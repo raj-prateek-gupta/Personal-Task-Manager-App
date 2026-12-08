@@ -5,6 +5,7 @@ const app = express();
 
 const authRouter = require('./routes/auth.routes');
 const taskRoutes = require('./routes/task.routes');
+const errorHandler = require('./middleware/error.middleware');
 
 app.use(cors());
 app.use(express.json());
@@ -18,5 +19,7 @@ app.get('/', (req,res) => {
 
 app.use('/auth', authRouter);
 app.use('/tasks', taskRoutes);
+
+app.use(errorHandler);
 
 module.exports = app;

@@ -3,13 +3,13 @@ const bcrypt = require('bcrypt');
 const { Op } = require('sequelize');
 const jwt = require('jsonwebtoken');
 
-const register = async (req, res) => {
+const register = async (req, res, next) => {
     try {
         const { username, email, password } = req.body;
 
         if (!username || !email || !password) {
-            return res.status(400).json({
-                success: false,
+            return next({
+                statusCode: 400,
                 message: 'All fields are required'
             });
         }
@@ -24,8 +24,8 @@ const register = async (req, res) => {
         });
 
         if (existingUser) {
-            return res.status(400).json({
-                success: false,
+            return next({
+                statusCode: 409,
                 message: 'Username or emailid already registered'
             });
         }
@@ -49,21 +49,17 @@ const register = async (req, res) => {
         });
 
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: 'Error occured',
-            error: error.message
-        });
+        return next(error);
     }
 }
 
-const login = async (req, res) => {
+const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
         if (!email || !password) {
-            return res.status(400).json({
-                success: false,
+            return next({
+                statusCode: 400,
                 message: 'Email and password are required'
             });
         }
@@ -76,8 +72,8 @@ const login = async (req, res) => {
         });
 
         if (!user) {
-            return res.status(401).json({
-                success: false,
+            return next({
+                statusCode: 401,
                 message: 'Invalid email or password'
             });
         }
@@ -85,8 +81,8 @@ const login = async (req, res) => {
         const isValidPassword = await bcrypt.compare(password, user.password);
 
         if (!isValidPassword) {
-            return res.status(401).json({
-                success: false,
+            return next({
+                statusCode: 401,
                 message: 'Invalid email or password'
             });
         }
@@ -94,7 +90,7 @@ const login = async (req, res) => {
         const token = jwt.sign(
             { id: user.id },
             process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN || 'id' }
+            { expiresIn: process.env.JWT_EXPIRES_IN || '1d' }
         );
 
         return res.status(200).json({
@@ -109,11 +105,7 @@ const login = async (req, res) => {
         })
 
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: 'Login failed',
-            error: error.message
-        });
+        return next(error);
     }
 }
 
