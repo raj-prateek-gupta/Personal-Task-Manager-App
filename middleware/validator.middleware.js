@@ -1,13 +1,13 @@
 const validate = (schema) => {
     return (req, res, next) => {
-        const {error, value} = schema.validate(req.body, {
-            abortEarly: false
+        const { error, value } = schema.validate(req.body, {
+            abortEarly: false,
         });
 
-        if(error){
+        if (error) {
             return next({
                 statusCode: 400,
-                message:error.details
+                message: error.details,
             });
         }
 

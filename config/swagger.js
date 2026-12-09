@@ -7,14 +7,14 @@ const options = {
         info: {
             title: 'Personal Task Manager API',
             version: '1.0.0',
-            description: 'API documentation for managing personal tasks'
+            description: 'API documentation for managing personal tasks',
         },
 
         servers: [
             {
                 url: 'http://localhost:5000',
-                description: 'Development server'
-            }
+                description: 'Development server',
+            },
         ],
 
         components: {
@@ -22,13 +22,13 @@ const options = {
                 bearerAuth: {
                     type: 'http',
                     scheme: 'bearer',
-                    bearerFormat: 'JWT'
-                }
-            }
-        }
+                    bearerFormat: 'JWT',
+                },
+            },
+        },
     },
 
-    apis: ['./docs/task/*.js', './docs/user/*.js']
+    apis: ['./docs/task/*.js', './docs/user/*.js'],
 };
 
 const swaggerSpec = swaggerJsdoc(options);

@@ -10,23 +10,20 @@ const register = async (req, res, next) => {
         if (!username || !email || !password) {
             return next({
                 statusCode: 400,
-                message: 'All fields are required'
+                message: 'All fields are required',
             });
         }
 
         const existingUser = await User.findOne({
             where: {
-                [Op.or]: [
-                    { email },
-                    { username }
-                ]
-            }
+                [Op.or]: [{ email }, { username }],
+            },
         });
 
         if (existingUser) {
             return next({
                 statusCode: 409,
-                message: 'Username or emailid already registered'
+                message: 'Username or emailid already registered',
             });
         }
 
@@ -35,7 +32,7 @@ const register = async (req, res, next) => {
         const newUser = await User.create({
             username,
             email,
-            password: hashPassword
+            password: hashPassword,
         });
 
         return res.status(201).json({
@@ -44,14 +41,13 @@ const register = async (req, res, next) => {
             data: {
                 id: newUser.id,
                 username: newUser.username,
-                email: newUser.email
-            }
+                email: newUser.email,
+            },
         });
-
     } catch (error) {
         return next(error);
     }
-}
+};
 
 const login = async (req, res, next) => {
     try {
@@ -60,21 +56,21 @@ const login = async (req, res, next) => {
         if (!email || !password) {
             return next({
                 statusCode: 400,
-                message: 'Email and password are required'
+                message: 'Email and password are required',
             });
         }
 
         const user = await User.findOne({
             where: {
-                email: email 
+                email: email,
             },
-            attributes: ['id', 'username', 'email', 'password']
+            attributes: ['id', 'username', 'email', 'password'],
         });
 
         if (!user) {
             return next({
                 statusCode: 401,
-                message: 'Invalid email or password'
+                message: 'Invalid email or password',
             });
         }
 
@@ -83,15 +79,13 @@ const login = async (req, res, next) => {
         if (!isValidPassword) {
             return next({
                 statusCode: 401,
-                message: 'Invalid email or password'
+                message: 'Invalid email or password',
             });
         }
 
-        const token = jwt.sign(
-            { id: user.id },
-            process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN || '1d' }
-        );
+        const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+            expiresIn: process.env.JWT_EXPIRES_IN || '1d',
+        });
 
         return res.status(200).json({
             success: true,
@@ -100,13 +94,12 @@ const login = async (req, res, next) => {
             user: {
                 id: user.id,
                 username: user.username,
-                email: user.email
-            }
-        })
-
+                email: user.email,
+            },
+        });
     } catch (error) {
         return next(error);
     }
-}
+};
 
 module.exports = { register, login };

@@ -2,12 +2,11 @@ const User = require('./user.model');
 const Task = require('./task.model');
 
 User.hasMany(Task, {
-    foreignKey: 'userId'
+    foreignKey: 'userId',
 });
 
 Task.belongsTo(User, {
-    foreignKey: 'userId'
+    foreignKey: 'userId',
 });
 
 module.exports = { User, Task };
-

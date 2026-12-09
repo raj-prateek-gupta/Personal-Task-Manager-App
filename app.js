@@ -12,10 +12,9 @@ const swaggerSpec = require('./config/swagger');
 app.use(cors());
 app.use(express.json());
 
-app.get('/', (req,res) => {
-    
+app.get('/', (req, res) => {
     res.status(200).json({
-        message:'Task Manager API is running!'
+        message: 'Task Manager API is running!',
     });
 });
 

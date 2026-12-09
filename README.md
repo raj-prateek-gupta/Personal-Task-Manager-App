@@ -11,77 +11,79 @@ Swagger UI.
 
 ## Contents
 
--   [Features](#features)
--   [Technology Stack](#technology-stack)
--   [Current Repository Structure](#current-repository-structure)
--   [How the Application Works](#how-the-application-works)
--   [Getting Started](#getting-started)
--   [Environment Variables](#environment-variables)
--   [Running the API](#running-the-api)
--   [API Endpoints](#api-endpoints)
--   [Filtering and Sorting](#filtering-and-sorting)
--   [Authentication](#authentication)
--   [Database Design](#database-design)
--   [API Documentation](#api-documentation)
--   [Validation and Error Handling](#validation-and-error-handling)
--   [Current Implementation Notes](#current-implementation-notes)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Current Repository Structure](#current-repository-structure)
+- [How the Application Works](#how-the-application-works)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Running the API](#running-the-api)
+- [API Endpoints](#api-endpoints)
+- [Filtering and Sorting](#filtering-and-sorting)
+- [Authentication](#authentication)
+- [Database Design](#database-design)
+- [API Documentation](#api-documentation)
+- [Validation and Error Handling](#validation-and-error-handling)
+- [Current Implementation Notes](#current-implementation-notes)
 
 ## Features
 
 ### Authentication
 
--   Register users with a username, email, and password.
--   Hash passwords using bcrypt before storing them.
--   Log in using email and password.
--   Generate JWT access tokens.
--   Protect task endpoints with JWT authentication.
+- Register users with a username, email, and password.
+- Hash passwords using bcrypt before storing them.
+- Log in using email and password.
+- Generate JWT access tokens.
+- Protect task endpoints with JWT authentication.
 
 ### Task management
 
--   Create a task.
--   Retrieve all tasks belonging to the authenticated user.
--   Retrieve a task by ID.
--   Update a task.
--   Delete a task.
--   Associate each task with its owner.
+- Create a task.
+- Retrieve all tasks belonging to the authenticated user.
+- Retrieve a task by ID.
+- Update a task.
+- Delete a task.
+- Associate each task with its owner.
 
 ### Filtering and sorting
 
--   Filter by task status.
--   Filter by priority.
--   Filter by due-date range.
--   Sort by due date or priority.
--   Choose ascending or descending order.
+- Filter by task status.
+- Filter by priority.
+- Filter by due-date range.
+- Sort by due date or priority.
+- Choose ascending or descending order.
 
 ### Developer experience
 
--   Validate request bodies using Joi.
--   Handle errors through Express error middleware.
--   Explore endpoints through Swagger UI / OpenAPI 3.0.
+- Validate request bodies using Joi.
+- Handle errors through Express error middleware.
+- Explore endpoints through Swagger UI / OpenAPI 3.0.
 
 ## Technology Stack
 
-  Technology           Purpose
-  -------------------- ----------------------------------------------------
-  Node.js              JavaScript runtime
-  Express 5            HTTP server and routing
-  MySQL                Relational database
-  Sequelize 6          ORM and model definitions
-  mysql2               MySQL driver used by Sequelize
-  bcrypt               Password hashing and comparison
-  jsonwebtoken         JWT creation and verification
-  Joi                  Request-body validation
-  dotenv               Load environment variables
-  cors                 Configure cross-origin requests
-  swagger-jsdoc        Build an OpenAPI specification from JSDoc comments
-  swagger-ui-express   Serve interactive API documentation
-  Nodemon              Restart the server during development
+Technology Purpose
+
+---
+
+Node.js JavaScript runtime
+Express 5 HTTP server and routing
+MySQL Relational database
+Sequelize 6 ORM and model definitions
+mysql2 MySQL driver used by Sequelize
+bcrypt Password hashing and comparison
+jsonwebtoken JWT creation and verification
+Joi Request-body validation
+dotenv Load environment variables
+cors Configure cross-origin requests
+swagger-jsdoc Build an OpenAPI specification from JSDoc comments
+swagger-ui-express Serve interactive API documentation
+Nodemon Restart the server during development
 
 ## Current Repository Structure
 
 The structure below reflects the repository's current `master` branch:
 
-``` text
+```text
 personal-task-manager-api/
 ├── config/
 │   ├── index.js
@@ -136,23 +138,23 @@ personal-task-manager-api/
 
 ### Folder responsibilities
 
--   `config/`: Database configuration values and Swagger/OpenAPI
-    configuration.
--   `connection/`: Creates and exports the Sequelize database
-    connection.
--   `controllers/`: Contains the registration, login, and task-operation
-    logic.
--   `docs/`: Contains OpenAPI JSDoc comments, separated by API resource.
--   `middleware/`: Contains authentication, request-validation, and
-    error-handling middleware.
--   `migrations/`: Contains Sequelize CLI migration files. These are
-    present in the repository but are not executed by the current
-    `server.js` startup flow.
--   `models/`: Defines database tables and the User--Task association.
--   `routes/`: Maps HTTP methods and URL paths to middleware and
-    controllers.
--   `validators/`: Defines Joi schemas for authentication and task
-    request bodies.
+- `config/`: Database configuration values and Swagger/OpenAPI
+  configuration.
+- `connection/`: Creates and exports the Sequelize database
+  connection.
+- `controllers/`: Contains the registration, login, and task-operation
+  logic.
+- `docs/`: Contains OpenAPI JSDoc comments, separated by API resource.
+- `middleware/`: Contains authentication, request-validation, and
+  error-handling middleware.
+- `migrations/`: Contains Sequelize CLI migration files. These are
+  present in the repository but are not executed by the current
+  `server.js` startup flow.
+- `models/`: Defines database tables and the User--Task association.
+- `routes/`: Maps HTTP methods and URL paths to middleware and
+  controllers.
+- `validators/`: Defines Joi schemas for authentication and task
+  request bodies.
 
 There are currently no `services/` or `utils/` folders in the
 repository's root tree.
@@ -161,7 +163,7 @@ repository's root tree.
 
 The application follows a layered request flow:
 
-``` text
+```text
 Client (Postman / Frontend)
         |
         v
@@ -193,21 +195,21 @@ Controllers use Sequelize models to access MySQL.
 
 Install the following:
 
--   Node.js and npm
--   MySQL Server
--   Git
--   Postman (optional, for manual API testing)
+- Node.js and npm
+- MySQL Server
+- Git
+- Postman (optional, for manual API testing)
 
 ### 1. Clone the repository
 
-``` bash
+```bash
 git clone https://gitlab.com/RajPrateekGupta/personal-task-manager-api.git
 cd personal-task-manager-api
 ```
 
 ### 2. Install dependencies
 
-``` bash
+```bash
 npm install
 ```
 
@@ -215,7 +217,7 @@ npm install
 
 Create the database before starting the application:
 
-``` sql
+```sql
 CREATE DATABASE task_manager_db;
 ```
 
@@ -227,7 +229,7 @@ exist.
 
 Copy the example file:
 
-``` bash
+```bash
 cp .env.example .env
 ```
 
@@ -240,13 +242,13 @@ See [Environment Variables](#environment-variables).
 
 Run directly:
 
-``` bash
+```bash
 node server.js
 ```
 
 Or use Nodemon during development:
 
-``` bash
+```bash
 npx nodemon server.js
 ```
 
@@ -256,32 +258,35 @@ The default port is `5000`, unless `PORT` is set in `.env`.
 
 The repository's `.env.example` defines:
 
-  -----------------------------------------------------------------------
-  Variable                Purpose                 Example
-  ----------------------- ----------------------- -----------------------
-  `PORT`                  Express server port     `5000`
+---
 
-  `DB_HOST`               MySQL host              `localhost`
+Variable Purpose Example
 
-  `DB_PORT`               MySQL port              `3306`
+---
 
-  `DB_NAME`               Database name           `task_manager_db`
+`PORT` Express server port `5000`
 
-  `DB_USER`               MySQL username          Your local DB user
+`DB_HOST` MySQL host `localhost`
 
-  `DB_PASSWORD`           MySQL password          Your local DB password
+`DB_PORT` MySQL port `3306`
 
-  `JWT_SECRET`            Secret used to sign and A long random secret
-                          verify JWTs             
+`DB_NAME` Database name `task_manager_db`
 
-  `JWT_EXPIRES_IN`        Token lifetime          `1d`
-  -----------------------------------------------------------------------
+`DB_USER` MySQL username Your local DB user
+
+`DB_PASSWORD` MySQL password Your local DB password
+
+`JWT_SECRET` Secret used to sign and A long random secret
+verify JWTs
+
+`JWT_EXPIRES_IN` Token lifetime `1d`
+-----------------------------------------------------------------------
 
 ## Running the API
 
 Once the server starts, the root health route is:
 
-``` http
+```http
 GET http://localhost:5000/
 ```
 
@@ -291,7 +296,7 @@ It returns a simple message indicating that the API is running.
 
 Base URL:
 
-``` text
+```text
 http://localhost:5000
 ```
 
@@ -299,23 +304,25 @@ http://localhost:5000
 
 Authentication routes are mounted at `/auth`.
 
-  Method   Endpoint           Authentication   Purpose
-  -------- ------------------ ---------------- --------------------------
-  POST     `/auth/register`   No               Register a user
-  POST     `/auth/login`      No               Log in and receive a JWT
+Method Endpoint Authentication Purpose
+
+---
+
+POST `/auth/register` No Register a user
+POST `/auth/login` No Log in and receive a JWT
 
 #### Register
 
-``` http
+```http
 POST /auth/register
 Content-Type: application/json
 ```
 
-``` json
+```json
 {
-  "username": "prateek gupta",
-  "email": "prateek@example.com",
-  "password": "prateek123"
+    "username": "prateek gupta",
+    "email": "prateek@example.com",
+    "password": "prateek123"
 }
 ```
 
@@ -325,22 +332,22 @@ details (not the password).
 
 #### Login
 
-``` http
+```http
 POST /auth/login
 Content-Type: application/json
 ```
 
-``` json
+```json
 {
-  "email": "prateek@example.com",
-  "password": "prateek123"
+    "email": "prateek@example.com",
+    "password": "prateek123"
 }
 ```
 
 On successful login, the API returns a JWT and basic user details. Use
 that token in the `Authorization` header for task routes:
 
-``` http
+```http
 Authorization: Bearer <JWT_TOKEN>
 ```
 
@@ -349,29 +356,32 @@ Authorization: Bearer <JWT_TOKEN>
 Task routes are mounted at `/tasks`. All task routes are protected by
 the authentication middleware.
 
-  -----------------------------------------------------------------------
-  Method                  Endpoint                Purpose
-  ----------------------- ----------------------- -----------------------
-  POST                    `/tasks`                Create a task
+---
 
-  GET                     `/tasks`                Get the authenticated
-                                                  user's tasks
+Method Endpoint Purpose
 
-  GET                     `/tasks/{id}`           Get one task owned by
-                                                  the authenticated user
+---
 
-  PUT                     `/tasks/{id}`           Update one task owned
-                                                  by the authenticated
-                                                  user
+POST `/tasks` Create a task
 
-  DELETE                  `/tasks/{id}`           Delete one task owned
-                                                  by the authenticated
-                                                  user
-  -----------------------------------------------------------------------
+GET `/tasks` Get the authenticated
+user's tasks
+
+GET `/tasks/{id}` Get one task owned by
+the authenticated user
+
+PUT `/tasks/{id}` Update one task owned
+by the authenticated
+user
+
+DELETE `/tasks/{id}` Delete one task owned
+by the authenticated
+user
+-----------------------------------------------------------------------
 
 #### Create a task
 
-``` http
+```http
 POST /tasks
 Authorization: Bearer <JWT_TOKEN>
 Content-Type: application/json
@@ -379,13 +389,13 @@ Content-Type: application/json
 
 Example body shape:
 
-``` json
+```json
 {
-  "title": "Learn Sequelize",
-  "description": "Understand Sequelize associations",
-  "priority": "high",
-  "dueDate": "2026-12-15",
-  "status": "pending"
+    "title": "Learn Sequelize",
+    "description": "Understand Sequelize associations",
+    "priority": "high",
+    "dueDate": "2026-12-15",
+    "status": "pending"
 }
 ```
 
@@ -394,45 +404,48 @@ The client should not choose the owner ID.
 
 #### Get all tasks
 
-``` http
+```http
 GET /tasks
 Authorization: Bearer <JWT_TOKEN>
 ```
 
 Optional query parameters:
 
-  -----------------------------------------------------------------------
-  Parameter               Allowed values / format Purpose
-  ----------------------- ----------------------- -----------------------
-  `status`                `pending`, `completed`  Filter by status
-                          (model values)          
+---
 
-  `priority`              `low`, `medium`, `high` Filter by priority
+Parameter Allowed values / format Purpose
 
-  `startDate`             `YYYY-MM-DD`            Include tasks due
-                                                  on/after this date
+---
 
-  `endDate`               `YYYY-MM-DD`            Include tasks due
-                                                  on/before this date
-                                                  (see date-boundary note
-                                                  below)
+`status` `pending`, `completed` Filter by status
+(model values)
 
-  `sortBy`                `dueDate`, `priority`   Sort field; defaults to
-                                                  `dueDate`
+`priority` `low`, `medium`, `high` Filter by priority
 
-  `order`                 `ASC`, `DESC`           Sort direction;
-                                                  defaults to `ASC`
-  -----------------------------------------------------------------------
+`startDate` `YYYY-MM-DD` Include tasks due
+on/after this date
+
+`endDate` `YYYY-MM-DD` Include tasks due
+on/before this date
+(see date-boundary note
+below)
+
+`sortBy` `dueDate`, `priority` Sort field; defaults to
+`dueDate`
+
+`order` `ASC`, `DESC` Sort direction;
+defaults to `ASC`
+-----------------------------------------------------------------------
 
 Example:
 
-``` http
+```http
 GET /tasks?status=pending&priority=high&sortBy=dueDate&order=ASC
 ```
 
 Date-range example:
 
-``` http
+```http
 GET /tasks?startDate=2026-12-01&endDate=2026-12-31
 ```
 
@@ -441,7 +454,7 @@ so it retrieves only that user's tasks.
 
 #### Get one task
 
-``` http
+```http
 GET /tasks/1
 Authorization: Bearer <JWT_TOKEN>
 ```
@@ -451,7 +464,7 @@ ID.
 
 #### Update a task
 
-``` http
+```http
 PUT /tasks/1
 Authorization: Bearer <JWT_TOKEN>
 Content-Type: application/json
@@ -464,7 +477,7 @@ controller use different field names and required-field rules.
 
 #### Delete a task
 
-``` http
+```http
 DELETE /tasks/1
 Authorization: Bearer <JWT_TOKEN>
 ```
@@ -476,16 +489,16 @@ The controller checks ownership before deleting the task.
 The `GET /tasks` endpoint builds a Sequelize `where` condition
 dynamically.
 
--   `priority` and `status` are added only when supplied.
--   `startDate` uses Sequelize's `Op.gte` operator.
--   `endDate` uses Sequelize's `Op.lte` operator.
--   `sortBy` is checked against an allowlist (`dueDate`, `priority`).
--   `order` is checked against `ASC` and `DESC`.
--   The authenticated user's ID is always included.
+- `priority` and `status` are added only when supplied.
+- `startDate` uses Sequelize's `Op.gte` operator.
+- `endDate` uses Sequelize's `Op.lte` operator.
+- `sortBy` is checked against an allowlist (`dueDate`, `priority`).
+- `order` is checked against `ASC` and `DESC`.
+- The authenticated user's ID is always included.
 
 Example combining all supported parameters:
 
-``` http
+```http
 GET /tasks?priority=high&status=pending&startDate=2026-12-01&endDate=2026-12-31&sortBy=dueDate&order=ASC
 ```
 
@@ -509,34 +522,38 @@ authenticated user.
 
 ### User
 
-  Column        Description
-  ------------- ------------------------------
-  `id`          Auto-increment primary key
-  `username`    Required and unique
-  `email`       Required and unique
-  `password`    Required bcrypt hash
-  `createdAt`   Sequelize creation timestamp
-  `updatedAt`   Sequelize update timestamp
+Column Description
+
+---
+
+`id` Auto-increment primary key
+`username` Required and unique
+`email` Required and unique
+`password` Required bcrypt hash
+`createdAt` Sequelize creation timestamp
+`updatedAt` Sequelize update timestamp
 
 ### Task
 
-  Column          Description
-  --------------- --------------------------------------
-  `id`            Auto-increment primary key
-  `title`         Required task title
-  `description`   Optional task description
-  `priority`      `low`, `medium`, or `high`
-  `dueDate`       Required date/time
-  `status`        Model enum: `pending` or `completed`
-  `userId`        Foreign key referencing `User.id`
-  `createdAt`     Sequelize creation timestamp
-  `updatedAt`     Sequelize update timestamp
+Column Description
+
+---
+
+`id` Auto-increment primary key
+`title` Required task title
+`description` Optional task description
+`priority` `low`, `medium`, or `high`
+`dueDate` Required date/time
+`status` Model enum: `pending` or `completed`
+`userId` Foreign key referencing `User.id`
+`createdAt` Sequelize creation timestamp
+`updatedAt` Sequelize update timestamp
 
 ### Relationship
 
 One user can own many tasks:
 
-``` text
+```text
 User (1) -------- (many) Task
 ```
 
@@ -547,16 +564,16 @@ The association is defined in `models/index.js` using
 
 Swagger UI is mounted at:
 
-``` text
+```text
 http://localhost:5000/api-docs
 ```
 
 The OpenAPI configuration is in `config/swagger.js`. The JSDoc endpoint
 definitions are kept separately under:
 
--   `docs/user/`: registration and login.
--   `docs/task/`: create, list, retrieve, update, and delete task
-    endpoints.
+- `docs/user/`: registration and login.
+- `docs/task/`: create, list, retrieve, update, and delete task
+  endpoints.
 
 The specification declares HTTP Bearer authentication with JWT.
 Protected task endpoints can be tested in Swagger UI using the
@@ -573,18 +590,20 @@ returns a JSON error response.
 
 Common status codes used by the application include:
 
-  Code   Meaning
-  ------ --------------------------------------------------------
-  200    Successful request
-  201    Resource created
-  400    Validation or request error
-  401    Missing, invalid, or expired JWT / invalid credentials
-  404    Task not found for the authenticated user
-  409    Duplicate username or email
-  500    Unexpected server error
+Code Meaning
+
+---
+
+200 Successful request
+201 Resource created
+400 Validation or request error
+401 Missing, invalid, or expired JWT / invalid credentials
+404 Task not found for the authenticated user
+409 Duplicate username or email
+500 Unexpected server error
 
 ## Author
 
 **Prateek Raj Gupta**
 
--   GitLab: [RajPrateekGupta](https://gitlab.com/RajPrateekGupta)
+- GitLab: [RajPrateekGupta](https://gitlab.com/RajPrateekGupta)
