@@ -5,7 +5,7 @@ const createTaskSchema = joi.object({
   description: joi.string().allow("").optional(),
   priority: joi.string().valid("low", "medium", "high").required(),
   dueDate: joi.date().iso().required(),
-  status: joi.string().valid("pending", "complete").required(),
+  status: joi.string().valid("pending", "completed").required(),
 });
 
 const updatetaskSchema = joi.object({
@@ -13,7 +13,7 @@ const updatetaskSchema = joi.object({
   description: joi.string().allow("").optional(),
   priority: joi.string().valid("low", "medium", "high").required(),
   dueDate: joi.date().iso().required(),
-  status: joi.string().valid("pending", "complete").required(),
+  status: joi.string().valid("pending", "completed").required(),
 }).min(1);
 
 module.exports = {createTaskSchema, updatetaskSchema};
