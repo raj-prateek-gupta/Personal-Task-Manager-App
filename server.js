@@ -1,5 +1,5 @@
 const app = require('./app');
-const sequelize = require('./config/database');
+const sequelize = require('./connection/database');
 require('dotenv').config();
 
 const PORT = process.env.PORT || 5000;

@@ -7,7 +7,7 @@ const authRouter = require('./routes/auth.routes');
 const taskRoutes = require('./routes/task.routes');
 const errorHandler = require('./middleware/error.middleware');
 const swaggerUi = require('swagger-ui-express');
-const swaggerSpec = require('./docs/swagger');
+const swaggerSpec = require('./config/swagger');
 
 app.use(cors());
 app.use(express.json());

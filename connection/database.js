@@ -1,13 +1,14 @@
 const { Sequelize } = require('sequelize');
+const db  = require('../config/index')
 require('dotenv').config();
 
 const sequelize = new Sequelize(
-    process.env.DB_NAME,
-    process.env.DB_USER,
-    process.env.DB_PASSWORD,
+    db.database,
+    db.username,
+    db.password,
     {
-        host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
+        host:db.host,
+        port:db.port,
         dialect: "mysql",
         dialectOptions: {
             allowPublicKeyRetrieval: true

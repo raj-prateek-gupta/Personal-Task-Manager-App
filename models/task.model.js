@@ -1,4 +1,4 @@
-const sequelize = require('../config/database.js')
+const sequelize = require('../connection/database')
 const { DataTypes } = require('sequelize');
 
 const Task = sequelize.define('Task', {

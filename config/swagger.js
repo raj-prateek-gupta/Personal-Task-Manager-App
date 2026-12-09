@@ -28,7 +28,7 @@ const options = {
         }
     },
 
-    apis: ['./routes/*.js']
+    apis: ['./docs/task/*.js', './docs/user/*.js']
 };
 
 const swaggerSpec = swaggerJsdoc(options);
