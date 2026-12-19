@@ -3,8 +3,6 @@ const jwt = require('jsonwebtoken');
 const authMiddleWare = async (req, res, next) => {
     const authHeader = req.headers.authorization;
 
-    console.log(authHeader);
-
     const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
@@ -19,7 +17,6 @@ const authMiddleWare = async (req, res, next) => {
 
         console.log('Decoded JWT:', decoded);
         req.user = decoded;
-        console.log('Middleware user:', req.user);
         next();
     } catch {
         return next({
